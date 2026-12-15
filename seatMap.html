@@ -97,6 +97,15 @@
 
         populateDropdowns();
 
+        // Setelah Initiate Room, langsung tampilkan room dan block yang baru dibuat
+        const initiatedRoom = localStorage.getItem('room');
+        const initiatedBlock = localStorage.getItem('block');
+        if (savedRooms.includes(initiatedRoom) && savedBlocks.includes(initiatedBlock)) {
+            roomSelect.value = initiatedRoom;
+            blockSelect.value = initiatedBlock;
+            loadSeatMap(initiatedRoom, initiatedBlock);
+        }
+
         // Event listener for loading the seat map based on selected room and block
         document.getElementById('load-seat-map').addEventListener('click', () => {
             const selectedRoom = roomSelect.value;
