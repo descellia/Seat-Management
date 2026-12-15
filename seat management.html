@@ -58,9 +58,9 @@
                 <option value="C">C</option>
             </select>
             <label for="row">Row:</label>
-            <input type="number" id="row" name="row" required>
+            <input type="number" id="row" name="row" min="1" max="50" step="1" required>
             <label for="column">Column:</label>
-            <input type="number" id="column" name="column" required>
+            <input type="number" id="column" name="column" min="1" max="50" step="1" required>
             <button type="submit">Initiate Room</button>
         </form>
     </section>
@@ -75,6 +75,15 @@
             const block = document.getElementById('block').value;
             const row = document.getElementById('row').value;
             const column = document.getElementById('column').value;
+
+            // Jumlah baris dan kolom harus bilangan bulat 1 sampai 50
+            const rowCount = Number(row);
+            const columnCount = Number(column);
+            const isValidSize = n => Number.isInteger(n) && n >= 1 && n <= 50;
+            if (!isValidSize(rowCount) || !isValidSize(columnCount)) {
+                alert('Rows and columns must be whole numbers from 1 to 50.');
+                return;
+            }
 
             // Simpan data ke localStorage
             localStorage.setItem('room', room);
