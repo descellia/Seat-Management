@@ -109,6 +109,13 @@
                     localStorage.setItem(`${room}-${block}-seat-${r}-${c}`, 'available');
                 }
             }
+
+            // Simpan ringkasan awal agar room baru langsung muncul di dashboard
+            const totalSeats = rows * columns;
+            localStorage.setItem(`${room}-${block}-totalSeats`, totalSeats);
+            localStorage.setItem(`${room}-${block}-bookedSeats`, 0);
+            localStorage.setItem(`${room}-${block}-availableSeats`, totalSeats);
+            localStorage.setItem(`${room}-${block}-noUseSeats`, 0);
         }
     </script>
 </body>
