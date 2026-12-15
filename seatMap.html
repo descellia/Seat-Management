@@ -73,6 +73,9 @@
         const savedBlocks = JSON.parse(localStorage.getItem('savedBlocks')) || [];
 
         const roomSelect = document.getElementById('room-select');
+        // Room dan block yang sedang ditampilkan di seat map
+        let currentRoom = null;
+        let currentBlock = null;
         const blockSelect = document.getElementById('block-select');
 
         // Populate room and block dropdowns based on saved data
@@ -108,6 +111,8 @@
         function loadSeatMap(room, block) {
             const seatMap = document.getElementById('seat-map');
             seatMap.innerHTML = ''; // Clear previous seat map
+            currentRoom = room;
+            currentBlock = block;
 
             const rows = parseInt(localStorage.getItem(`${room}-${block}-rows`)) || 5;
             const cols = parseInt(localStorage.getItem(`${room}-${block}-cols`)) || 10;
@@ -215,16 +220,15 @@
                     
                     const row = seat.dataset.row;
                     const col = seat.dataset.col;
-                    const room = roomSelect.value;
-                    const block = blockSelect.value;
 
                     // Update localStorage untuk mencerminkan reset
-                    localStorage.setItem(`${room}-${block}-seat-${row}-${col}`, seatColors.available);
+                    // Pakai room dan block yang sedang dimuat, bukan pilihan dropdown
+                    localStorage.setItem(`${currentRoom}-${currentBlock}-seat-${row}-${col}`, seatColors.available);
                 }
             });
 
             // Update data dashboard setelah reset
-            updateDashboardData(roomSelect.value, blockSelect.value);
+            updateDashboardData(currentRoom, currentBlock);
             
             alert('All seats have been reset except the ones marked as no-use.');
         });
