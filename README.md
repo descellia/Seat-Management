@@ -146,7 +146,6 @@ This is a front-end prototype, so a few constraints are worth knowing:
 - **No real authentication.** The login screen only routes users by the role they choose. It does not check passwords or restrict access to pages.
 - **No shared data.** Because data lives in `localStorage`, other users and devices cannot see the same seat map.
 - **Dashboard appears after the first seat edit.** Seat totals are calculated when a seat's status first changes, so a newly created room is not listed until one of its seats has been clicked.
-- **Case-sensitive redirect.** After a room is initiated, the form redirects to `seatmap.html`, but the file is named `seatMap.html`. This works on Windows and macOS, but on case-sensitive hosts such as GitHub Pages the redirect returns a 404.
 - **Image assets missing from the repository.** The pages reference `Images/wtc.png`, `seat.png`, `mapping.png`, `dashboard.png`, and `welcomeHome.png`, but the `Images/` folder has not been committed yet.
 - **Fixed room and block options.** Rooms and blocks are hard-coded in the form.
 
@@ -154,7 +153,8 @@ This is a front-end prototype, so a few constraints are worth knowing:
 
 ## Roadmap
 
-- [ ] Fix the `seatmap.html` / `seatMap.html` redirect and rename `seat management.html` to a URL-safe name
+- [x] Fix the `seatmap.html` / `seatMap.html` redirect
+- [ ] Rename `seat management.html` to a URL-safe name
 - [ ] Show newly created rooms on the dashboard right away
 - [ ] Add a backend and database (for example Laravel + MySQL or Firebase) for shared, persistent data
 - [ ] Add real authentication with role-based access control
