@@ -88,7 +88,6 @@ Seat-Management/
 ├── seat management.html    # Room/block initiation form
 ├── seatMap.html            # Interactive seat map
 ├── dashboard.html          # Seat availability summary
-├── script.js               # Standalone copy of the initiation form logic
 ├── style.css               # Seat Management styles
 ├── style2.css              # Dashboard styles
 ├── style3.css              # Seat Map styles
